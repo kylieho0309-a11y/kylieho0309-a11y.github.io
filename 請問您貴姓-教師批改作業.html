@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>請問您貴姓？｜教師批改</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf6ed;color:#392d27;font:16px/1.6 'Microsoft JhengHei',sans-serif}main{max-width:1100px;margin:auto;padding:28px 18px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}a{color:#9b3927;text-decoration:none}h1,h2,h3,p{margin:0 0 10px}h1{font:600 clamp(27px,4vw,38px) 'DFKai-SB',serif}h2{font-size:21px;color:#8c2f20}button,.pick,select,textarea{border-radius:10px;border:1px solid #dfcbb7;background:white;padding:10px 14px;font:inherit;cursor:pointer;color:#533b30;max-width:100%}.pick,.red{background:#a53824;color:white;font-weight:bold}section,article{padding:20px;background:white;border:1px solid #eadbcb;border-radius:18px;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr));gap:14px}article{margin:0;background:#fffcf6;padding:14px}audio{width:100%;height:42px}img{width:145px;max-width:100%;display:block;margin:10px auto;border:1px solid #c4b19a;border-radius:8px;background:white}textarea{width:100%;cursor:text;resize:vertical}small,p{color:#715f53;overflow-wrap:anywhere}#stats{color:#12674e;font-weight:bold}strong{color:#922d20}label{display:block;margin:6px 0}#files{width:1px;opacity:0;position:absolute}.pick:focus-within{outline:3px solid orange}article select{width:100%}#msg{color:#a03423}
+</style></head><body><main>
+<header><div><a href="./index.html">← 請問您貴姓？</a><h1>教師批改作業</h1></div><button onclick="window.print()">列印評量</button></header>
+<section><div class="row"><label class="pick">匯入學生作業<input id="files" type="file" multiple accept=".json,application/json"></label><select aria-label="切換學生" id="people"><option>尚未匯入</option></select><button id="clear">清空名單</button></div>
+<p>選取學生交來的 JSON 檔，可一次匯入多份。錄音與筆跡只在此頁開啟，請在離開前匯出批改紀錄。</p><div id="msg" role="status"></div></section>
+<div id="pane" hidden>
+<section><div class="row"><h2 id="who"></h2><span id="stats"></span></div><p id="when"></p>
+<h2>口訣錄音</h2><p>每組達標分數為 90%。聲音比對僅供參考，請聆聽原音複核。</p><div id="clips" class="grid"></div></section>
+<section><h2>訂位單與手寫原稿</h2><p>請依字形判讀，不計筆順。下方改判適用於整題，請一併核對訂位資料。</p><div id="sheets" class="grid"></div></section>
+<section><h2>教師回饋</h2><textarea id="notes" rows="4" placeholder="輸入給學生的評語"></textarea><div class="row"><button class="red" id="saveReview">匯出批改紀錄</button><small>包含原始作業與評語，可重新匯入此頁。</small></div></section>
+</div></main>
+<script>
+const $=id=>document.getElementById(id),list=[],names=['木子李','人可何','耳東陳','弓長張','草壯莊','水工江'],answers=[
+ ['陳','先生','18:30',2,1],['江','小姐','12:30',4,0],['李','先生','13:00',3,2],
+ ['張','小姐','19:30',2,0],['何','先生','17:00',5,1],['莊','小姐','12:00',1,1]
+];
+const node=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e};
+const current=()=>list[+$('people').value];
+function valid(d){
+ return d?.version==='surname-study-1'&&typeof d.name==='string'&&Array.isArray(d.clips)&&d.clips.length===6&&d.clips.every(c=>!c||Number.isFinite(c.score)&&c.score>=0&&c.score<=100&&typeof c.audio==='string'&&/^data:audio\/wav;base64,[a-z0-9+/=]+$/i.test(c.audio))&&Array.isArray(d.answers)&&d.answers.length<=6&&d.answers.every(a=>typeof a?.image==='string'&&/^data:image\/png;base64,[a-z0-9+/=]+$/i.test(a.image)&&['ink','titleChoice','hour','minute','adults','kids'].every(k=>typeof a[k]==='string'))
+}
+$('files').onchange=async e=>{
+ const bad=[];let added=0;
+ for(const f of e.target.files){
+ try{
+ if(f.size>12000000)throw Error();
+ const data=JSON.parse(await f.text());if(!valid(data))throw Error();
+ const r=data.review||{};
+ data.review={notes:typeof r.notes==='string'?r.notes:'',grades:Array.from({length:6},(_,i)=>['正確','需訂正'].includes(r.grades?.[i])?r.grades[i]:''),voices:Array.from({length:6},(_,i)=>['通過','再練習'].includes(r.voices?.[i])?r.voices[i]:'')};
+ list.push(data);added++;
+ }catch{bad.push(f.name)}
+ }
+ $('msg').textContent='已匯入 '+added+' 份。'+(bad.length?'無法讀取：'+bad.join('、'):'');
+ e.target.value='';if(!list.length)return;
+ $('people').replaceChildren(...list.map((d,i)=>new Option((i+1)+' · '+(d.name||'未填姓名'),i)));$('people').value=list.length-1;render()
+};
+function compare(a,i){return [a.ink,a.titleChoice,a.hour+':'+a.minute,+a.adults,+a.kids].every((v,j)=>v===answers[i][j])}
+function stats(){
+ let d=current(),n=d.answers.filter((a,i)=>d.review.grades[i]?d.review.grades[i]==='正確':compare(a,i)).length;
+ $('stats').textContent='錄音達標 '+d.clips.filter(c=>c?.score>=90).length+' / 6　已答 '+d.answers.length+' 題　判對 '+n+' / 6'
+}
+function grade(arr,i,opts){
+ let sel=node('select','');sel.add(new Option('尚未複核',''));for(let o of opts)sel.add(new Option(o,o));sel.value=arr[i];sel.onchange=()=>{arr[i]=sel.value;stats()};sel.setAttribute('aria-label','第 '+(i+1)+' 組教師判定');return sel
+}
+function render(){
+ document.querySelectorAll('audio').forEach(a=>a.pause());
+ const d=current();$('pane').hidden=false;$('who').textContent=d.name;$('when').textContent='作業匯出時間　'+new Date(d.date).toLocaleString('zh-TW');$('notes').value=d.review.notes;stats();
+ for(const id of ['clips','sheets'])$(id).replaceChildren();
+ d.clips.forEach((c,i)=>{
+ let card=node('article','');card.append(node('h3',names[i]+'　'+(c?c.score+'%':'未錄音')));
+ if(c){let player=node('audio','');player.controls=true;player.preload='none';player.src=c.audio;player.onplay=()=>document.querySelectorAll('audio').forEach(a=>{if(a!==player)a.pause()});card.append(player,grade(d.review.voices,i,['通過','再練習']))}
+ $('clips').append(card)
+ });
+ answers.forEach(([surname,title,time,n,k],i)=>{
+ const a=d.answers[i],card=node('article','');card.append(node('h3','第 '+(i+1)+' 題 · '+(a?(compare(a,i)?'初判正確':'請複查'):'未作答')));
+ if(a){let img=node('img','');img.src=a.image;img.alt='第 '+(i+1)+' 題手寫原稿';card.append(img,node('strong','辨識為「'+a.ink+'」'),node('p','作答　'+a.titleChoice+' '+a.hour+':'+a.minute+' '+a.adults+' 大 '+a.kids+' 小'),node('p','正解　'+surname+title+' '+time+' '+n+' 大 '+k+' 小'),grade(d.review.grades,i,['正確','需訂正']))}
+ $('sheets').append(card)
+ })
+}
+$('people').onchange=render;$('notes').oninput=e=>current().review.notes=e.target.value;
+$('clear').onclick=()=>{if(confirm('尚未匯出的批改會遺失。確定清空嗎？'))location.reload()};
+$('saveReview').onclick=()=>{
+ const d=current(),a=node('a','');a.download='批改-'+d.name.replace(/[^\p{L}\p{N}_-]/gu,'_')+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+};
+</script></body></html>
