@@ -9,7 +9,7 @@
 <section><div class="row"><h2 id="who"></h2><span id="stats"></span></div><p id="when"></p>
 <h2>口訣錄音</h2><p>每組達標分數為 90%。聲音比對僅供參考，請聆聽原音複核。</p><div id="clips" class="grid"></div></section>
 <section><h2>訂位單與手寫原稿</h2><p>請依字形判讀，不計筆順。下方改判適用於整題，請一併核對訂位資料。</p><div id="sheets" class="grid"></div></section>
-<section><h2>教師回饋</h2><textarea id="notes" rows="4" placeholder="輸入給學生的評語"></textarea><div class="row"><button class="red" id="saveReview">匯出批改紀錄</button><small>包含原始作業與評語，可重新匯入此頁。</small></div></section>
+<section><h2>教師回饋</h2><textarea id="notes" rows="4" placeholder="輸入給學生的評語"></textarea><div class="row"><button class="red" id="saveReview">匯出批改紀錄（PDF）</button><small>下載目前學生的評分、評語與手寫原稿。請保留原始 JSON，以便回聽錄音。</small></div></section>
 </div></main>
 <script>
 const $=id=>document.getElementById(id),list=[],names=['木子李','人可何','耳東陳','弓長張','草壯莊','水工江'],answers=[
@@ -39,7 +39,7 @@ $('files').onchange=async e=>{
 function compare(a,i){return [a.ink,a.titleChoice,a.hour+':'+a.minute,+a.adults,+a.kids].every((v,j)=>v===answers[i][j])}
 function stats(){
  let d=current(),n=d.answers.filter((a,i)=>d.review.grades[i]?d.review.grades[i]==='正確':compare(a,i)).length;
- $('stats').textContent='錄音達標 '+d.clips.filter(c=>c?.score>=90).length+' / 6　已答 '+d.answers.length+' 題　判對 '+n+' / 6'
+ $('stats').textContent='錄音達標 '+d.clips.filter((c,i)=>c&&(d.review.voices[i]?d.review.voices[i]==="通過":c.score>=90)).length+' / 6　已答 '+d.answers.length+' 題　判對 '+n+' / 6'
 }
 function grade(arr,i,opts){
  let sel=node('select','');sel.add(new Option('尚未複核',''));for(let o of opts)sel.add(new Option(o,o));sel.value=arr[i];sel.onchange=()=>{arr[i]=sel.value;stats()};sel.setAttribute('aria-label','第 '+(i+1)+' 組教師判定');return sel
@@ -50,18 +50,104 @@ function render(){
  for(const id of ['clips','sheets'])$(id).replaceChildren();
  d.clips.forEach((c,i)=>{
  let card=node('article','');card.append(node('h3',names[i]+'　'+(c?c.score+'%':'未錄音')));
- if(c){let player=node('audio','');player.controls=true;player.preload='none';player.src=c.audio;player.onplay=()=>document.querySelectorAll('audio').forEach(a=>{if(a!==player)a.pause()});card.append(player,grade(d.review.voices,i,['通過','再練習']))}
+ if(c){if(Array.isArray(c.tones))card.append(node('p',c.tones.some(Boolean)?'聲調待練習　'+c.tones.filter(Boolean).join('、'):'聲調符合'));let player=node('audio','');player.controls=true;player.preload='none';player.src=c.audio;player.onplay=()=>document.querySelectorAll('audio').forEach(a=>{if(a!==player)a.pause()});card.append(player,grade(d.review.voices,i,['通過','再練習']))}
  $('clips').append(card)
  });
  answers.forEach(([surname,title,time,n,k],i)=>{
  const a=d.answers[i],card=node('article','');card.append(node('h3','第 '+(i+1)+' 題 · '+(a?(compare(a,i)?'初判正確':'請複查'):'未作答')));
- if(a){let img=node('img','');img.src=a.image;img.alt='第 '+(i+1)+' 題手寫原稿';card.append(img,node('strong','辨識為「'+a.ink+'」'),node('p','作答　'+a.titleChoice+' '+a.hour+':'+a.minute+' '+a.adults+' 大 '+a.kids+' 小'),node('p','正解　'+surname+title+' '+time+' '+n+' 大 '+k+' 小'),grade(d.review.grades,i,['正確','需訂正']))}
+ if(a){let img=node('img','');img.src=a.image;if(a.writing)img.style.width='100%';img.alt='第 '+(i+1)+' 題手寫原稿';card.append(img,node('strong','辨識為「'+a.ink+'」'),node('p','作答　'+a.titleChoice+' '+a.hour+':'+a.minute+' '+a.adults+' 大 '+a.kids+' 小'),node('p','正解　'+surname+title+' '+time+' '+n+' 大 '+k+' 小'),grade(d.review.grades,i,['正確','需訂正']))}
  $('sheets').append(card)
  })
 }
 $('people').onchange=render;$('notes').oninput=e=>current().review.notes=e.target.value;
 $('clear').onclick=()=>{if(confirm('尚未匯出的批改會遺失。確定清空嗎？'))location.reload()};
-$('saveReview').onclick=()=>{
- const d=current(),a=node('a','');a.download='批改-'+d.name.replace(/[^\p{L}\p{N}_-]/gu,'_')+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+function pdfPages(images){
+ const data=[],offset=[0];let bytes=0;
+ function put(v){data.push(v);bytes+=typeof v==='string'?v.length:v.byteLength}
+ function obj(i){offset[i]=bytes;put(i+' 0 obj\n')}
+ put('%PDF-1.4\n');obj(1);put('<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+ obj(2);put('<< /Type /Pages /Count '+images.length+' /Kids ['+images.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] >>\nendobj\n');
+ images.forEach((jpg,i)=>{
+ const n=3+i*3,cmd='q 595 0 0 842 0 0 cm /PageImage Do Q\n';
+ obj(n);put('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /PageImage '+(n+2)+' 0 R >> >> /Contents '+(n+1)+' 0 R >>\nendobj\n');
+ obj(n+1);put('<< /Length '+cmd.length+' >>\nstream\n'+cmd+'endstream\nendobj\n');
+ obj(n+2);put('<< /Type /XObject /Subtype /Image /Width 1785 /Height 2526 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n');put(jpg);put('\nendstream\nendobj\n')
+ });
+ const start=bytes;put('xref\n0 '+offset.length+'\n0000000000 65535 f \n');
+ for(const pos of offset.slice(1))put(String(pos).padStart(10,'0')+' 00000 n \n');
+ put('trailer\n<< /Size '+offset.length+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n');
+ return new Blob(data,{type:'application/pdf'})
+}
+async function reportFile(d){
+ const canvas=document.createElement('canvas');canvas.width=1785;canvas.height=2526;
+ const ctx=canvas.getContext('2d'),pages=[],red='#993820',dark='#362d29',light='#f9f4ed',gray='#735f53';
+ ctx.scale(3,3);
+ function box(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h)}
+ function label(s,x,y,size=11,color=dark,bold=false,width=515){
+ ctx.font=(bold?'bold ':'')+size+'px "Microsoft JhengHei","PingFang TC",sans-serif';ctx.fillStyle=color;
+ ctx.fillText(String(s),x,y,width)
+ }
+ function page(title){
+ box(0,0,595,842,'white');box(40,34,4,37,red);
+ label('請問您貴姓？　／　教師批改紀錄',54,45,10,red,true);
+ label(title,54,70,19,dark,true);
+ label(d.name||'未填姓名',360,65,14,dark,true,194);
+ box(40,790,515,1,'#dfd2c7');label('批改紀錄　·　'+new Date().toLocaleDateString('zh-TW'),40,810,9,gray);
+ label('第 '+(pages.length+1)+' 頁',506,810,10,gray)
+ }
+ async function save(){const jpg=await new Promise(r=>canvas.toBlob(r,'image/jpeg',.95));pages.push(new Uint8Array(await jpg.arrayBuffer()))}
+ const review=d.review;
+ page('學習表現與教師回饋');
+ label('作業匯出時間　'+new Date(d.date).toLocaleString('zh-TW'),40,101,10,gray);
+ const pass=d.clips.filter((c,i)=>c&&(review.voices[i]?review.voices[i]==='通過':c.score>=90)).length;
+ const good=d.answers.filter((a,i)=>review.grades[i]?review.grades[i]==='正確':compare(a,i)).length;
+ box(40,118,515,46,light);
+ label('錄音通過　'+pass+' / 6　　　訂位單作答　'+d.answers.length+' / 6　　　答對　'+good+' / 6',54,147,13,red,true);
+ label('口訣錄音',40,199,15,red,true);
+ const cols=[51,160,242,457];
+ box(40,212,515,29,'#65483a');
+ ['口訣','初評分數','聲調提示','教師複核'].forEach((v,i)=>label(v,cols[i],231,11,'white',true));
+ d.clips.forEach((c,i)=>{
+ const y=241+i*39;if(i%2===0)box(40,y,515,39,light);
+ const tone=Array.isArray(c?.tones)?c.tones.filter(Boolean).join('、')||'符合':'—';
+ [names[i],c?c.score+'%':'未錄音',tone,c?review.voices[i]||'尚未複核':'—'].forEach((v,j)=>label(v,cols[j],y+24,11,dark,j===0,j===2?201:80))
+ });
+ label('錄音以 90% 為達標標準。統計優先採用教師複核結果，未複核時採用系統初評。',40,496,10,gray);
+ label('教師評語',40,539,15,red,true);
+ let y=570;
+ async function line(s){if(y>769){await save();page('教師評語（續）');y=106}label(s,40,y,12);y+=21}
+ for(const p of (review.notes||'尚未填寫評語').split(/\r?\n/)){
+ let text='';ctx.font='12px "Microsoft JhengHei","PingFang TC",sans-serif';
+ for(const ch of p){if(ctx.measureText(text+ch).width>510){await line(text);text=''}text+=ch}
+ await line(text)
+ }
+ await save();page('訂位單與手寫原稿');
+ for(let i=0;i<6;i++){
+ const a=d.answers[i],x=40+i%2*264,y=94+Math.floor(i/2)*231;
+ const [n,t,time,b,k]=answers[i];
+ box(x,y,251,219,light);
+ label('第 '+(i+1)+' 題',x+9,y+19,12,red,true);
+ label(a?'初評 '+(compare(a,i)?'正確':'請複查')+'　教師 '+(review.grades[i]||'未複核'):'未作答',x+80,y+19,10,dark,true,163);
+ box(x+9,y+28,233,130,'white');
+ if(a){
+ const img=new Image();img.src=a.image;await img.decode();
+ const scale=Math.min(230/img.width,126/img.height),w=img.width*scale,h=img.height*scale;
+ ctx.drawImage(img,x+(251-w)/2,y+93-h/2,w,h)
+ }
+ label('辨識　'+(a?a.ink+a.titleChoice+'　'+a.hour+':'+a.minute+'　'+a.adults+' 大 '+a.kids+' 小':'未作答'),x+10,y+180,10,dark,false,230);
+ label('正解　'+n+t+'　'+time+'　'+b+' 大 '+k+' 小',x+10,y+201,10,gray,false,230)
+ }
+ await save();return pdfPages(pages)
+}
+$('saveReview').onclick=async()=>{
+ const btn=$('saveReview'),d=structuredClone(current());
+ btn.disabled=true;btn.textContent='正在產生 PDF…';
+ try{
+ const file=await reportFile(d),a=document.createElement('a');
+ a.href=URL.createObjectURL(file);a.download='批改紀錄-'+(d.name||'未填姓名').replace(/[^\p{L}\p{N}_-]/gu,'_')+'.pdf';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+ }catch{alert('無法產生 PDF，請確認手寫圖片可以顯示後再試。')}
+ finally{btn.disabled=false;btn.textContent='匯出批改紀錄（PDF）'}
 };
+
 </script></body></html>

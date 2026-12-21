@@ -179,8 +179,8 @@ header>div:first-child{max-width:var(--bar,1280px)}
 body>header.h-14{height:42px}header h1.font-bold,header h1+span.md\:inline,#sound-toggle span:last-child{display:none}
 header nav{flex:1;justify-content:space-evenly;gap:0;padding:2px}
 header nav .nav-pill{font-size:clamp(11px,1.9vw,14px);padding:5px 3px}
-header>div>div:first-child>div:first-child{width:32px;height:32px}
-header>div>div:first-child{gap:0}
+header>div>#teacher-home>div:first-child{width:32px;height:32px}
+header>div>#teacher-home{gap:0}
 }
 @media(max-width:590px){
 body>header.h-14{height:auto}
@@ -232,7 +232,7 @@ body.reading #view-mode{position:static;margin:12px auto 24px}
 @media(max-width:590px) and (orientation:landscape){
  body>header.h-14{height:37px}
  header>div:first-child{flex-wrap:nowrap;padding:1px 5px}
- header>div>div:first-child{display:none}
+ header>div>#teacher-home{display:flex}header>div>#teacher-home h1{display:none}
  header nav{order:0;flex:1}
  #sound-toggle{padding:4px 6px}
 }
@@ -292,27 +292,97 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
 .phone #stage-booking>.grid>div{grid-column:auto}
 .phone #stage-booking ul{font-size:14px}
 }
-</style></head>
+</style><style>
+#teacher-home{color:inherit;text-decoration:none;border-radius:10px}
+#teacher-home:hover h1,#teacher-home:hover span{color:#a63721}
+#teacher-home:focus-visible{outline:3px solid #ba422c;outline-offset:2px}
+body:not(.reading) #stage-decomp>div:nth-child(2){zoom:1.6}
+body:not(.reading) #stage-booking>.grid>div:first-child>.max-w-md{zoom:1.29}
+body:not(.reading) #stage-booking>.grid>div:last-child>div{zoom:1.4}
+body:not(.reading) #stage-booking [id^="chat-bubble-"]{padding:10px 12px}
+body:not(.reading) #booking-chat-list{gap:8px}
+body.reading #decomp-stage-box{height:clamp(190px,58vw,298px)}
+body.reading #booking-chat-list [id^="chat-text-"]{font-size:clamp(16px,2.65vw,21px)}
+@media(min-width:640px) and (orientation:portrait){
+ body.reading #decomp-reveal-panel{zoom:1.15}
+ body.reading #stage-booking .max-w-md{zoom:1.22}
+ body.reading #booking-chat-list{min-height:340px}
+}
+@media(max-height:550px) and (orientation:landscape){body.phone #decomp-stage-box{height:186px}}
+
+body:not(.reading) #stage-practice{padding:16px 24px}
+body:not(.reading) #practice-parts-pool .hanzi-font{font-size:58px;line-height:1.1}
+body:not(.reading) #practice-spatial-board{zoom:1.25}
+body:not(.reading) #practice-drop-zone{padding:8px 10px}
+body:not(.reading) #practice-drop-zone>div:first-child p,
+body:not(.reading) #practice-feedback-banner{font-size:18px;line-height:1.3}
+body:not(.reading) #practice-completed-grid .hanzi-font{font-size:44px;line-height:1.1}
+body:not(.reading) #practice-completed-grid>div>div:last-child{zoom:1.22}
+body:not(.reading) #practice-completed-grid .tian-zi-ge>span:not(.hanzi-font){font-size:17px}
+body:not(.reading) #practice-parts-pool+div,
+body:not(.reading) #stage-practice>.grid>div:first-child>div:first-child>span,
+body:not(.reading) #practice-completed-grid:before{font-size:18px}
+body.reading #practice-parts-pool .hanzi-font{font-size:clamp(34px,10vw,46px);line-height:1}
+body.reading #practice-parts-pool{grid-template-rows:repeat(3,clamp(52px,15vw,76px))}
+body.reading #practice-completed-grid .hanzi-font{font-size:38px;line-height:1}
+body.phone #practice-completed-grid>div>div:first-child{max-width:84px}
+body.reading #practice-drop-zone{height:auto;min-height:345px;flex:none}
+body.reading #practice-spatial-board{zoom:1.1}
+body.reading #practice-feedback-banner{font-size:15px;line-height:1.4}
+@media(min-width:620px) and (orientation:portrait){
+body.reading #practice-spatial-board{zoom:1.25}
+body.reading #practice-completed-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+body.reading #practice-drop-zone{min-height:380px}
+}
+@media(max-height:550px) and (orientation:landscape){
+body.phone #stage-practice #practice-spatial-board{width:208px;height:208px;zoom:1}
+body.phone #stage-practice #practice-drop-zone{min-height:288px}
+body.phone #practice-parts-pool .hanzi-font{font-size:clamp(29px,5vw,42px)}
+}
+
+body:not(.reading) #stage-intro h2{font-size:90px;line-height:1.14;margin-bottom:18px}
+body:not(.reading) #stage-intro h2+p{font-size:29px;line-height:1.55;max-width:960px;margin-bottom:26px}
+body:not(.reading) #stage-intro .grid{width:100%;max-width:840px;gap:20px;margin-bottom:30px}
+body:not(.reading) #stage-intro button[onclick="startLesson()"]{font-size:27px;line-height:1.4;padding:16px 46px}
+body:not(.reading) #stage-intro button .leading-none{font-size:31px}
+body:not(.reading) #stage-intro .profile{font-size:19px;gap:14px}
+body:not(.reading) #stage-intro #privacy{font-size:16px;max-width:720px;margin:0 auto 18px}
+body.reading #stage-intro h2{font-size:clamp(34px,10vw,66px);line-height:1.2}
+body.reading #stage-intro h2+p{font-size:clamp(18px,5vw,24px);line-height:1.55}
+body.reading #stage-intro .grid{max-width:min(90vw,440px)}
+body.reading #stage-intro button[onclick="startLesson()"]{font-size:clamp(17px,5vw,23px);padding:12px 22px}
+body.reading #stage-intro #privacy{font-size:14px}
+@media(orientation:landscape) and (max-height:550px){
+body.phone #stage-intro h2{font-size:36px}
+body.phone #stage-intro h2+p{font-size:17px}
+body.phone #stage-intro .grid{max-width:480px}
+body.phone #stage-intro button[onclick="startLesson()"]{font-size:18px;padding:8px 24px}
+}
+</style><style>
+ [data-piece]{touch-action:none;-webkit-touch-callout:none}
+ [data-piece][aria-pressed="true"]{background:#ffedba!important;border-color:#b52e19!important;box-shadow:inset 0 0 0 2px #b52e19!important}
+ #practice-spatial-board.choosing .practice-dir-slot:not(.opacity-25):not(.border-solid){background:#fff4dd!important;border-color:#ca641d!important;cursor:pointer}
+ </style></head>
 <body class="h-dvh w-dvw overflow-hidden flex flex-col justify-between bg-[#FDFBF7]">
 
     <!-- 頂部教師教學控制列 -->
     <header class="w-full h-14 bg-white/95 backdrop-blur-md border-b border-amber-200/80 shadow-sm shrink-0 z-40">
         <div class="max-w-7xl h-full mx-auto px-4 flex items-center justify-between gap-2">
             <!-- 課程徽章與標題 -->
-            <div class="flex items-center gap-2.5 cursor-pointer" onclick="goToStage('intro')">
+            <a href="./index.html" target="_top" id="teacher-home" class="flex items-center gap-2.5 cursor-pointer" title="回到網站首頁" aria-label="回到網站首頁">
                 <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-red-600 to-amber-600 text-white flex items-center justify-center font-bold text-lg shadow-md hanzi-font">
                     姓
                 </div>
                 <div class="flex items-baseline gap-2">
                     <h1 class="font-bold text-base sm:text-lg text-stone-800 leading-tight">請問您貴姓？</h1>
-                    <span class="text-xs text-stone-400 hidden md:inline">16:9 互動教學舞台</span>
+                    <span class="text-xs text-stone-400 hidden md:inline">↖ 回到首頁</span>
                 </div>
-            </div>
+            </a>
 
             <!-- 教學階段快速切換器 -->
             <nav class="flex items-center gap-1 sm:gap-1.5 bg-stone-100 p-1 rounded-xl border border-stone-200">
                 <button id="nav-intro" onclick="goToStage('intro')" class="nav-pill px-2.5 sm:px-3 py-1 rounded-lg text-xs sm:text-sm font-bold hover:text-stone-900 bg-white text-red-700 shadow-xs">
-                    首頁
+                    開始
                 </button>
                 <button id="nav-decomp" data-short="目標漢字" onclick="goToStage('decomp')" class="nav-pill px-2.5 sm:px-3 py-1 rounded-lg text-xs sm:text-sm font-bold hover:text-stone-900 text-stone-600">
                     一、目標漢字
@@ -339,7 +409,7 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
     </header>
 
     <!-- 主畫面內容容器：置中呈現統一 16:9 比例舞台 -->
-    <noscript><div class="no-script">目前為靜態預覽。請下載這份 HTML，用支援 JavaScript 的瀏覽器開啟，才能操作教材和播放錄音。</div></noscript>
+    <noscript><div class="no-script">目前為靜態預覽。請下載這份 HTML，用支援 JavaScript 的瀏覽器開啟，才能操作教材和聽對話。</div></noscript>
     <main class="flex-grow w-full flex items-center justify-center p-2 sm:p-3 overflow-hidden">
         <div class="stage-16-9-frame flex items-stretch justify-center overflow-hidden">
 
@@ -382,8 +452,8 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
 
                     <!-- 副標題與引導語 -->
                     <p class="text-base sm:text-xl text-stone-600 font-medium leading-relaxed max-w-2xl mx-auto mb-5">
-                        你能正確記下<span class="text-red-600 font-bold underline decoration-amber-400 decoration-4 underline-offset-4">訂位資訊</span>嗎？是哪位先生或小姐呢？<br>
-                        <span class="text-stone-700 font-bold mt-1.5 inline-block">來用部件法學習姓氏漢字吧！</span>
+                        先學六個姓，再聽對話，寫<span class="text-red-600 font-bold underline decoration-amber-400 decoration-4 underline-offset-4">訂位單</span>。<br>
+                        <span class="text-stone-700 font-bold mt-1.5 inline-block"></span>
                     </p>
 
                     <!-- 本課六大姓氏預覽字卡（整體縮小 20%，內部漢字佔田字格 80%） -->
@@ -411,7 +481,7 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
                     <!-- 開始按鈕 -->
                     <div class="w-full flex justify-center">
                         <button onclick="startLesson()" class="group relative inline-flex flex-row items-center justify-center gap-3 whitespace-nowrap px-8 py-3.5 text-lg sm:text-xl font-bold text-white bg-gradient-to-r from-red-600 to-amber-600 rounded-2xl shadow-lg hover:shadow-xl hover:from-red-500 hover:to-amber-500 transform hover:-translate-y-0.5 transition-all duration-200 cursor-pointer shrink-0">
-                            <span>開始學習姓氏漢字</span>
+                            <span>開始</span>
                             <span class="text-2xl leading-none group-hover:translate-x-1 transition-transform">→</span>
                         </button>
                     </div>
@@ -429,7 +499,7 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
                             一、目標漢字（<span id="decomp-step-num">6</span> / 6）
                         </span>
                         <h2 class="text-xl sm:text-2xl font-black text-stone-800">
-                            認識姓氏部件
+                            看一看
                         </h2>
                     </div>
 
@@ -441,7 +511,7 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
                 <div class="flex-1 flex flex-col items-center justify-center gap-2 sm:gap-3 min-h-0 py-1">
                     <!-- 田字格上方提問句 -->
                     <p class="text-base sm:text-xl font-black text-stone-700 tracking-wide shrink-0">
-                        這是什麼漢字？
+                        這是什麼字？
                     </p>
 
                     <!-- 中央大田字格舞台 -->
@@ -475,7 +545,7 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
             </div>
                             <span id="decomp-chant-hint" class="px-2.5 py-1 rounded-xl bg-red-600 text-white text-xs sm:text-sm font-black tracking-wider shadow-sm">水．工．江</span>
                         </div>
-                        <p id="decomp-desc" class="text-xs sm:text-sm text-stone-700 font-medium leading-snug text-left">左邊是「氵」（三點水），右邊是「工」，左右組合就是江先生、江小姐的「江」。</p>
+                        <p id="decomp-desc" class="text-xs sm:text-sm text-stone-700 font-medium leading-snug text-left">左邊「氵」（三點水），右邊「工」。合起來是「江」。</p>
                     </div>
                 </div>
 
@@ -491,7 +561,7 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
                     </button>
 
                     <button id="decomp-next-btn" onclick="nextDecompChar()" class="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm sm:text-base transition cursor-pointer">
-                        <span id="decomp-next-text">前往說唱記憶 →</span>
+                        <span id="decomp-next-text">說唱記憶 →</span>
                     </button>
                 </div>
             </section>
@@ -511,16 +581,10 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
                         </h2>
                     </div>
 
-                    <!-- 中央節奏口訣橫幅 -->
-                    <div class="hidden lg:flex items-center gap-2 bg-amber-50 px-3.5 py-1.5 rounded-xl border border-amber-200/80 text-xs xl:text-sm">
-                        <span class="font-bold text-amber-800">跟著節奏說：</span>
-                        <span class="font-black text-stone-800 tracking-wide">木．子．李，人．可．何，耳．東．陳，弓．長．張，草．壯．莊，水．工．江</span>
-                    </div>
-
-                    <!-- 播放節奏說唱按鈕 -->
+                    
                     <button onclick="playRhythmChant()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-red-600 hover:from-amber-400 hover:to-red-500 text-white font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition flex items-center gap-2 cursor-pointer shrink-0">
                         <span id="chant-btn-icon">🎵</span>
-                        <span id="chant-btn-text">點我聽節奏</span>
+                        <span id="chant-btn-text">聽全部</span>
                     </button>
                 </div>
 
@@ -650,11 +714,11 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
                 <!-- 底部控制列 -->
                 <div class="pt-1.5 border-t border-stone-100 flex items-center justify-between gap-3 shrink-0">
                     <button onclick="goToStage('decomp')" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm sm:text-base transition cursor-pointer">
-                        ← 回到一、目標漢字
+                        ← 目標漢字
                     </button>
 
                     <button onclick="goToStage('practice')" class="px-5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm sm:text-base shadow-sm hover:shadow transition flex items-center gap-2 cursor-pointer">
-                        <span>前往三、漢字練習</span>
+                        <span>漢字練習</span>
                         <span>→</span>
                     </button>
                 </div>
@@ -671,7 +735,7 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
                             三、漢字練習
                         </span>
                         <h2 class="text-xl sm:text-2xl font-black text-stone-800">
-                            部件組字
+                            拼一拼
                         </h2>
                     </div>
 
@@ -689,7 +753,7 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
                     <!-- 左側：六個漢字的所有 12 個部件庫 (佔 5 欄) -->
                     <div class="md:col-span-5 h-full bg-amber-50/60 rounded-2xl border-2 border-amber-200/80 p-3 sm:p-4 flex flex-col justify-between min-h-0">
                         <div class="flex items-center justify-between pb-1.5 border-b border-amber-200/60 shrink-0">
-                            <span class="text-xs sm:text-sm font-black text-amber-900">所有部件</span>
+                            <span class="text-xs sm:text-sm font-black text-amber-900">選兩個</span>
                         </div>
                         <div id="practice-parts-pool" class="flex-1 grid grid-cols-4 grid-rows-3 gap-2 sm:gap-2.5 pt-2 min-h-0">
                             <div class="rounded-xl border border-dashed border-amber-200/70 bg-amber-100/20 flex items-center justify-center opacity-35 select-none">
@@ -750,7 +814,7 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
                             <!-- 頂部提示語 -->
                             <div class="text-center pointer-events-none select-none shrink-0">
                                 <p class="text-xs sm:text-sm font-bold text-stone-600">
-                                    把部件拿到<span class="text-red-700 font-black">「上/下」</span>或<span class="text-red-700 font-black">「左/右」</span>組成漢字
+                                    拖到格子裡，或先點部件，再點<span class="text-red-700 font-black">上、下、左、右</span>。
                                 </p>
                             </div>
 
@@ -795,7 +859,7 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
                         <!-- 下半部：已組出的 6 個漢字田字格收集區 -->
                         <div class="bg-stone-50/90 rounded-2xl border border-stone-200/90 px-3 py-2 sm:px-4 sm:py-2.5 shrink-0">
                             <div class="flex items-center justify-between mb-1.5">
-                                <span class="text-xs font-black text-stone-700">已經完成的漢字</span>
+                                <span class="text-xs font-black text-stone-700">完成的字</span>
                                 <span id="practice-complete-msg" class="text-xs font-black text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full animate-pop-in">
                                     🎉 全部完成！非常好！
                                 </span>
@@ -898,11 +962,11 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
                 <!-- 底部控制列 -->
                 <div class="pt-1.5 border-t border-stone-100 flex items-center justify-between gap-3 shrink-0">
                     <button onclick="goToStage('chant')" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm sm:text-base transition cursor-pointer">
-                        ← 回到二、說唱記憶
+                        ← 說唱記憶
                     </button>
 
                     <button id="practice-next-btn" onclick="goToStage('booking')" class="px-6 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 to-red-600 hover:from-amber-400 hover:to-red-500 text-white font-bold text-base sm:text-lg shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition flex items-center gap-2 cursor-pointer animate-pop-in">
-                        <span>前往四、訂位資訊</span>
+                        <span>訂位資訊</span>
                         <span>→</span>
                     </button>
                 </div>
@@ -923,7 +987,7 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
 
                     <!-- 中央快速切題列（示範 ＋ 練習 1~6） -->
                     <div id="booking-nav-pills" class="hidden sm:flex items-center gap-1 bg-stone-100 p-1 rounded-xl border border-stone-200 text-xs font-bold">
-                        <button onclick="enterBookingDemoMode()" id="booking-pill-demo" class="px-2.5 py-1 rounded-lg text-stone-600 hover:text-stone-900 transition cursor-pointer">示範</button>
+                        <button onclick="enterBookingDemoMode()" id="booking-pill-demo" class="px-2.5 py-1 rounded-lg text-stone-600 hover:text-stone-900 transition cursor-pointer">看例子</button>
                         <button onclick="selectBookingPractice(0)" id="booking-pill-0" class="px-2 py-1 rounded-lg text-stone-600 hover:text-stone-900 transition cursor-pointer">1</button>
                         <button onclick="selectBookingPractice(1)" id="booking-pill-1" class="px-2 py-1 rounded-lg text-stone-600 hover:text-stone-900 transition cursor-pointer">2</button>
                         <button onclick="selectBookingPractice(2)" id="booking-pill-2" class="px-2 py-1 rounded-lg text-stone-600 hover:text-stone-900 transition cursor-pointer">3</button>
@@ -932,23 +996,23 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
                         <button onclick="selectBookingPractice(5)" id="booking-pill-5" class="px-2 py-1 rounded-lg bg-white text-red-700 shadow-xs transition cursor-pointer">6</button>
                     </div>
 
-                    <!-- 右上角控制按鈕區：示範模式顯示「播放/重播示範錄音」，練習模式顯示「播放錄音」＋「查看答案」 -->
+                    <!-- 右上角控制按鈕區：示範模式顯示「播放/再聽一次」，練習模式顯示「聽對話」＋「看答案」 -->
                     <div class="flex items-center gap-2">
-                        <!-- 練習模式專用：純播放錄音（不跑動畫、不公開答案） -->
+                        <!-- 練習模式專用：純聽對話（不跑動畫、不公開答案） -->
                         <button id="booking-listen-btn" onclick="playBookingAudioOnly()" class="items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-300 text-sky-900 font-bold text-xs sm:text-sm shadow-xs transition cursor-pointer flex">
                             <span id="booking-listen-icon" class="text-base">🎧</span>
-                            <span id="booking-listen-label">重聽錄音</span>
+                            <span id="booking-listen-label">再聽一次</span>
                         </button>
 
-                        <!-- 示範模式「播放/重播示範錄音」 / 練習模式「查看答案」 -->
+                        <!-- 示範模式「播放/再聽一次」 / 練習模式「看答案」 -->
                         <button id="booking-replay-btn" onclick="startBookingAnswerAnim()" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-bold text-xs sm:text-sm shadow-xs transition cursor-pointer">
                             <span id="booking-audio-icon" class="text-base">👀</span>
-                            <span id="booking-audio-label">查看答案</span>
+                            <span id="booking-audio-label">看答案</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- 中央雙欄主舞台：左側訂位單 ＋ 右側訂位電話錄音 -->
+                <!-- 中央雙欄主舞台：左側訂位單 ＋ 右側訂位對話 -->
                 <div class="flex-1 grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 items-center py-2 min-h-0">
                     
                     <!-- 左側：訂位單（動畫同步填寫） (佔 6 欄) -->
@@ -968,7 +1032,7 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
                                 <!-- 欄位 1：訂位人 -->
                                 <li class="flex flex-wrap items-center gap-1.5">
                                     <span class="text-red-700">•</span>
-                                    <span class="text-stone-700">訂位人：</span>
+                                    <span class="text-stone-700">姓：</span>
                                     <span id="form-field-surname" class="inline-flex items-center justify-center min-w-[4.5rem] h-9 border-b-2 px-2 text-2xl sm:text-3xl font-black text-red-700 hanzi-font transition-all duration-300 border-stone-400">&nbsp;</span>
                                     <span class="inline-flex items-center gap-1 ml-1">
                                         <span id="form-title-mr" class="px-2 py-0.5 rounded-full border-2 border-transparent transition-all duration-300">先生</span>
@@ -980,14 +1044,14 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
                                 <!-- 欄位 2：時間 -->
                                 <li class="flex flex-wrap items-center gap-1.5">
                                     <span class="text-red-700">•</span>
-                                    <span class="text-stone-700">時間：</span>
+                                    <span class="text-stone-700">幾點？</span>
                                     <span id="form-field-time" class="inline-flex items-center justify-center min-w-[8.5rem] h-9 border-b-2 px-3 text-lg sm:text-xl font-black text-blue-900 transition-all duration-300 border-stone-400">&nbsp;</span>
                                 </li>
 
                                 <!-- 欄位 3：大人與小孩人數 -->
                                 <li class="flex flex-wrap items-center gap-1.5">
                                     <span class="text-red-700">•</span>
-                                    <span class="text-stone-700">人數：</span>
+                                    <span class="text-stone-700">幾個人？</span>
                                     <span id="form-field-adults" class="inline-flex items-center justify-center min-w-[2.5rem] h-9 border-b-2 px-2 text-xl sm:text-2xl font-black text-emerald-700 transition-all duration-300 border-stone-400">&nbsp;</span>
                                     <span>個大人，</span>
                                     <span id="form-field-children" class="inline-flex items-center justify-center min-w-[2.5rem] h-9 border-b-2 px-2 text-xl sm:text-2xl font-black text-emerald-700 transition-all duration-300 border-stone-400">&nbsp;</span>
@@ -997,11 +1061,11 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
                         </div>
                     </div>
 
-                    <!-- 右側：訂位電話錄音對話視窗 (佔 6 欄) -->
+                    <!-- 右側：訂位對話對話視窗 (佔 6 欄) -->
                     <div class="md:col-span-6 h-full bg-stone-50/90 rounded-2xl border-2 border-stone-200/80 px-3.5 py-2.5 sm:px-4 sm:py-3 flex flex-col justify-between min-h-0 overflow-hidden">
                         <div class="flex items-center justify-between pb-1.5 border-b border-stone-200/70 shrink-0">
                             <div class="flex items-center gap-2">
-                                <span class="font-bold text-stone-700 text-sm sm:text-base">訂位電話錄音</span>
+                                <span class="font-bold text-stone-700 text-sm sm:text-base">訂位對話</span>
                             </div>
                             <span id="booking-wave-indicator" class="text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">第 6 題</span>
                         </div>
@@ -1044,7 +1108,7 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
 
                     <button id="booking-right-btn" onclick="handleBookingRightBtn()" class="px-6 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 to-red-600 hover:from-amber-400 hover:to-red-500 text-white font-bold text-base sm:text-lg shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition flex items-center gap-2 cursor-pointer">
                         <span id="booking-right-icon">🏠</span>
-                        <span id="booking-right-label">回到首頁</span>
+                        <span id="booking-right-label">回到開始</span>
                     </button>
                 </div>
             </section>
@@ -1111,7 +1175,7 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
                 pinyin: 'Lǐ',
                 zhuyin: { symbols: ['ㄌ', 'ㄧ'], tone: 'ˇ' },
                 chantText: '木．子．李',
-                desc: '上面是「木」，下面是「子」，上下組合就是李先生、李小姐的「李」。'
+                desc: '上面「木」，下面「子」。合起來是「李」。'
             },
             {
                 id: 'he',
@@ -1121,7 +1185,7 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
                 pinyin: 'Hé',
                 zhuyin: { symbols: ['ㄏ', 'ㄜ'], tone: 'ˊ' },
                 chantText: '人．可．何',
-                desc: '左邊是「亻」（單人旁），右邊是「可」，左右組合就是何先生、何小姐的「何」。'
+                desc: '左邊「亻」（單人旁），右邊「可」。合起來是「何」。'
             },
             {
                 id: 'chen',
@@ -1131,7 +1195,7 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
                 pinyin: 'Chén',
                 zhuyin: { symbols: ['ㄔ', 'ㄣ'], tone: 'ˊ' },
                 chantText: '耳．東．陳',
-                desc: '左邊是「阝」（左耳旁），右邊是「東」，左右組合就是陳先生、陳小姐的「陳」。'
+                desc: '左邊「阝」（左耳旁），右邊「東」。合起來是「陳」。'
             },
             {
                 id: 'zhang',
@@ -1141,7 +1205,7 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
                 pinyin: 'Zhāng',
                 zhuyin: { symbols: ['ㄓ', 'ㄤ'], tone: '' },
                 chantText: '弓．長．張',
-                desc: '左邊是「弓」，右邊是「長」，左右組合就是張先生、張小姐的「張」。'
+                desc: '左邊「弓」，右邊「長」。合起來是「張」。'
             },
             {
                 id: 'zhuang',
@@ -1151,7 +1215,7 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
                 pinyin: 'Zhuāng',
                 zhuyin: { symbols: ['ㄓ', 'ㄨ', 'ㄤ'], tone: '' },
                 chantText: '草．壯．莊',
-                desc: '上面是「艹」（草字頭），下面是「壯」，上下組合就是莊先生、莊小姐的「莊」。'
+                desc: '上面「艹」（草字頭），下面「壯」。合起來是「莊」。'
             },
             {
                 id: 'jiang',
@@ -1161,7 +1225,7 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
                 pinyin: 'Jiāng',
                 zhuyin: { symbols: ['ㄐ', 'ㄧ', 'ㄤ'], tone: '' },
                 chantText: '水．工．江',
-                desc: '左邊是「氵」（三點水），右邊是「工」，左右組合就是江先生、江小姐的「江」。'
+                desc: '左邊「氵」（三點水），右邊「工」。合起來是「江」。'
             }
         ];
 
@@ -1170,7 +1234,7 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
          */
         const BOOKING_DEMO_SCENARIO = {
             key: 'demo_v50',
-            badgeText: '示範',
+            badgeText: '例子',
             customerGender: 'male',
             staffGender: 'female',
             line1Text: '「您好我要訂位，晚上7點半，3大1小」',
@@ -1467,7 +1531,7 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
             audio.muted = !soundEnabled;
             isChanting = true;
             document.getElementById('chant-btn-icon').textContent = '⏹️';
-            document.getElementById('chant-btn-text').textContent = '停止說唱節拍';
+            document.getElementById('chant-btn-text').textContent = '停止';
             let last = -1;
             const finish = () => { if (currentChantAudio === audio) stopChant(); };
             audio.onended = audio.onerror = finish;
@@ -1509,7 +1573,7 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
             const text = document.getElementById('chant-btn-text');
             if (icon && text) {
                 icon.textContent = '🎵';
-                text.textContent = '點我聽節奏';
+                text.textContent = '聽全部';
             }
         }
 
@@ -1540,7 +1604,7 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
         /**
          * 階段切換控制：intro | decomp | chant | practice | booking
          */
-        function goToStage(stage) {
+        function goToStage(stage) { selectPiece(null);
             stopChant();
             stopBookingDemo();
             currentStage = stage;
@@ -1642,7 +1706,7 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
             mover1.style.transform = t1;
 
             document.getElementById('decomp-combine-icon').textContent = '✨';
-            document.getElementById('decomp-combine-label').textContent = '點我看答案';
+            document.getElementById('decomp-combine-label').textContent = '看答案';
 
             const prevBtn = document.getElementById('decomp-prev-btn');
             prevBtn.disabled = decompIndex === 0;
@@ -1650,7 +1714,7 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
             prevBtn.classList.toggle('cursor-not-allowed', decompIndex === 0);
 
             const nextText = document.getElementById('decomp-next-text');
-            nextText.textContent = decompIndex === SURNAME_DATA.length - 1 ? '前往說唱記憶 →' : '下一個字 →';
+            nextText.textContent = decompIndex === SURNAME_DATA.length - 1 ? '說唱記憶 →' : '下一個字 →';
 
             document.getElementById('decomp-pinyin').innerHTML = `
                 <span class="hanzi-font text-2xl sm:text-3xl font-black text-red-700">${item.char}</span>
@@ -1835,7 +1899,7 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
 
         /**
          * =================================================================
-         * 階段 2.5：三、漢字練習（拖曳所有部件至右側上、下、左、右方位組出 6 個漢字）
+         * 階段 2.5：三、漢字練習（拖曳選兩個至右側上、下、左、右方位組出 6 個漢字）
          * =================================================================
          */
         function initPracticeStage() {
@@ -1869,7 +1933,7 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
                 .map(([pos, tile]) => ({ pos, tile }));
         }
 
-        function renderPracticeStage() {
+        function renderPracticeStage() { selectPiece(null);
             const poolEl = document.getElementById('practice-parts-pool');
             const feedbackEl = document.getElementById('practice-feedback-banner');
             const completedGridEl = document.getElementById('practice-completed-grid');
@@ -1897,6 +1961,7 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
                     }
                     return `
                         <div draggable="${!isPlaced && !practiceLockInput}"
+                             data-piece="${tile.uid}" role="button" aria-pressed="false" onclick="selectPiece('${tile.uid}')" ontouchcancel="cancelPieceTouch()"
                              ondragstart="handlePracticeDragStart(event, '${tile.uid}')"
                              ondragend="handlePracticeDragEnd()"
                              ontouchstart="handlePracticeTouchStart(event, '${tile.uid}')"
@@ -1949,7 +2014,7 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
                     feedbackEl.innerHTML = ``;
                 } else if (placedEntries.length === 1) {
                     const first = placedEntries[0];
-                    feedbackEl.innerHTML = `<span class="text-amber-800">已將「${first.tile.text}」放在【${slotLabels[first.pos]}】，請再拖入第 2 個部件！</span>`;
+                    feedbackEl.innerHTML = `<span class="text-amber-800">再放一個。</span>`;
                 }
             }
 
@@ -2009,7 +2074,7 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
                 e.preventDefault();
                 return;
             }
-            practiceDraggedTileId = uid;
+            selectPiece(null);practiceDraggedTileId = uid;
             if (e.dataTransfer) {
                 e.dataTransfer.setData('text/plain', uid);
                 e.dataTransfer.effectAllowed = 'move';
@@ -2106,7 +2171,20 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
             }
         }
 
-        function handlePracticeSlotClick(pos) {
+        let pickedPiece=null,practiceTouchOrigin=null;
+ function selectPiece(uid){
+  if(uid!==null&&(practiceLockInput||!practicePoolTiles.some(t=>t.uid===uid&&!t.used)||getPlacedEntries().some(e=>e.tile.uid===uid)))return;
+  pickedPiece=uid===pickedPiece?null:uid;
+  document.querySelectorAll('[data-piece]').forEach(node=>node.setAttribute('aria-pressed',String(node.dataset.piece===pickedPiece)));
+  document.getElementById('practice-spatial-board')?.classList.toggle('choosing',pickedPiece!==null)
+ }
+ function handlePracticeSlotClick(pos) {
+  if(practiceLockInput)return;
+  if(pickedPiece!==null&&isPracticeSlotAllowed(pos)){
+   const uid=pickedPiece;selectPiece(null);placePracticeTileAtSlot(uid,pos);return
+  }
+  if(practicePlacedSlots[pos])selectPiece(null);
+ 
             if (practiceLockInput) return;
             if (practicePlacedSlots[pos]) {
                 playSound('click');
@@ -2119,6 +2197,8 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
             if (practiceLockInput) return;
             const touch = e.touches[0];
             if (!touch) return;
+            if(e.touches.length!==1||getPlacedEntries().some(v=>v.tile.uid===uid))return;
+            practiceTouchOrigin=[touch.clientX,touch.clientY];
             touchDraggingTileId = uid;
             const tile = practicePoolTiles.find(t => t.uid === uid);
             if (!tile) return;
@@ -2130,14 +2210,21 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
             ghost.style.left = `${touch.clientX - 32}px`;
             ghost.style.top = `${touch.clientY - 32}px`;
             document.body.appendChild(ghost);
-            touchDragGhostEl = ghost;
+            ghost.style.display='none';touchDragGhostEl = ghost;
         }
 
-        function handlePracticeTouchMove(e) {
+        function cancelPieceTouch(){
+  touchDragGhostEl?.remove();touchDragGhostEl=null;touchDraggingTileId=null;practiceTouchOrigin=null;clearPracticeSlotHighlights();
+ }
+ function handlePracticeTouchMove(e) {
             if (!touchDragGhostEl || !touchDraggingTileId) return;
             const touch = e.touches[0];
             if (!touch) return;
             e.preventDefault();
+            if(practiceTouchOrigin){
+              if(Math.hypot(touch.clientX-practiceTouchOrigin[0],touch.clientY-practiceTouchOrigin[1])<10)return;
+              practiceTouchOrigin=null;selectPiece(null);touchDragGhostEl.style.display='flex'
+            }
             touchDragGhostEl.style.left = `${touch.clientX - 32}px`;
             touchDragGhostEl.style.top = `${touch.clientY - 32}px`;
 
@@ -2170,6 +2257,8 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
             }
             if (!touchDraggingTileId) return;
             const uid = touchDraggingTileId;
+            if(e.cancelable)e.preventDefault();
+            if(practiceTouchOrigin){practiceTouchOrigin=null;touchDraggingTileId=null;selectPiece(uid);return}
             touchDraggingTileId = null;
 
             const touch = e.changedTouches && e.changedTouches[0];
@@ -2299,11 +2388,11 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
                 const otherValidChar = checkExistingNonLessonHanzi(practicePlacedSlots);
                 if (feedbackEl) {
                     if (otherValidChar) {
-                        feedbackEl.innerHTML = `<span class="text-amber-700 font-black">⚠️ 「${e1.tile.text}」和「${e2.tile.text}」可以組成「${otherValidChar}」，但不是今天練習的姓氏漢字！</span>`;
+                        feedbackEl.innerHTML = `<span class="text-amber-700 font-black">⚠️ 「${e1.tile.text}」和「${e2.tile.text}」是「${otherValidChar}」。請拼今天學的姓。</span>`;
                     } else if (isAttestedPair(practicePlacedSlots)) {
-                        feedbackEl.innerHTML = '<span class="text-red-600 font-black">❌ 這樣組不成本課練習的姓氏，再試試看！</span>';
+                        feedbackEl.innerHTML = '<span class="text-red-600 font-black">❌ 這不是這次練習的漢字，再試試看！</span>';
                     } else {
-                        feedbackEl.innerHTML = '<span class="text-red-600 font-black">❌ 這樣不成一個漢字，再試試看！</span>';
+                        feedbackEl.innerHTML = '<span class="text-red-600 font-black">❌ 這樣不是一個漢字，再試試看！</span>';
                     }
                 }
 
@@ -2397,7 +2486,7 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
                     : 'px-2.5 py-0.5 rounded-full bg-red-100 text-red-700 text-xs font-bold tracking-wider';
             }
             if (formTag) formTag.textContent = scenario.badgeText;
-            if (wave) wave.textContent = isDemo ? '示範' : `第 ${bookingPracticeIndex + 1} 題`;
+            if (wave) wave.textContent = isDemo ? '例子' : `第 ${bookingPracticeIndex + 1} 題`;
 
             const demoPill = document.getElementById('booking-pill-demo');
             if (demoPill) {
@@ -2426,16 +2515,16 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
                     listenBtn.classList.remove('flex');
                 }
                 if (replayIcon) replayIcon.textContent = '▶️';
-                if (replayLabel) replayLabel.textContent = '播放示範錄音';
+                if (replayLabel) replayLabel.textContent = '聽對話';
             } else {
                 if (listenBtn) {
                     listenBtn.classList.remove('hidden');
                     listenBtn.classList.add('flex');
                 }
                 if (listenIcon) listenIcon.textContent = '🎧';
-                if (listenLabel) listenLabel.textContent = '播放錄音';
+                if (listenLabel) listenLabel.textContent = '聽對話';
                 if (replayIcon) replayIcon.textContent = '👀';
-                if (replayLabel) replayLabel.textContent = '查看答案';
+                if (replayLabel) replayLabel.textContent = '看答案';
             }
             syncPracticeAnswerBtnState();
 
@@ -2446,19 +2535,19 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
             const rightLabel = document.getElementById('booking-right-label');
 
             if (isDemo) {
-                if (leftBtn) leftBtn.textContent = '← 回到三、漢字練習';
+                if (leftBtn) leftBtn.textContent = '← 漢字練習';
                 if (rightIcon) rightIcon.textContent = '✍️';
-                if (rightLabel) rightLabel.textContent = '開始寫訂位單';
+                if (rightLabel) rightLabel.textContent = '開始練習';
             } else {
                 if (leftBtn) {
-                    leftBtn.textContent = bookingPracticeIndex === 0 ? '← 回到示範' : '← 上一題';
+                    leftBtn.textContent = bookingPracticeIndex === 0 ? '← 看例子' : '← 上一題';
                 }
                 if (bookingPracticeIndex < BOOKING_PRACTICE_QUESTIONS.length - 1) {
                     if (rightIcon) rightIcon.textContent = '➡️';
                     if (rightLabel) rightLabel.textContent = '下一題';
                 } else {
                     if (rightIcon) rightIcon.textContent = '🏠';
-                    if (rightLabel) rightLabel.textContent = '回到首頁';
+                    if (rightLabel) rightLabel.textContent = '回到開始';
                 }
             }
 
@@ -2594,19 +2683,19 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
             const wave = document.getElementById('booking-wave-indicator');
 
             if (listenIcon) listenIcon.textContent = '🔊';
-            if (listenLabel) listenLabel.textContent = '播放錄音中...';
-            if (wave) wave.textContent = '播放錄音中';
+            if (listenLabel) listenLabel.textContent = '播放中…';
+            if (wave) wave.textContent = '播放中';
 
             const played = await playBookingRecording(scenario, runId);
             if (runId !== bookingRunId) return;
             if (!played) {
-                if (wave) wave.textContent = '錄音播放失敗，請重試';
-                if (listenLabel) listenLabel.textContent = '重新播放';
+                if (wave) wave.textContent = '請再按一次';
+                if (listenLabel) listenLabel.textContent = '再聽一次';
                 return;
             }
 
             if (listenIcon) listenIcon.textContent = '🎧';
-            if (listenLabel) listenLabel.textContent = '重聽錄音';
+            if (listenLabel) listenLabel.textContent = '再聽一次';
             if (wave) wave.textContent = `第 ${bookingPracticeIndex + 1} 題`;
         }
 
@@ -2628,12 +2717,12 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
 
             if (!isDemo) {
                 if (listenIcon) listenIcon.textContent = '🎧';
-                if (listenLabel) listenLabel.textContent = '重聽錄音';
+                if (listenLabel) listenLabel.textContent = '再聽一次';
             }
 
             if (icon) icon.textContent = '🔊';
-            if (label) label.textContent = isDemo ? '播放示範錄音中...' : '查看答案中...';
-            if (wave) wave.textContent = isDemo ? '播放中' : '解答播放中';
+            if (label) label.textContent = isDemo ? '播放中…' : '看答案…';
+            if (wave) wave.textContent = isDemo ? '播放中' : '播放中';
 
             return scheduleBookingTimeline(runId, scenario);
         }
@@ -2701,8 +2790,8 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
                 });
                 if (runId !== bookingRunId) return;
                 if (!played) {
-                    document.getElementById('booking-wave-indicator').textContent = '錄音播放失敗，請重試';
-                    document.getElementById('booking-audio-label').textContent = '重新播放';
+                    document.getElementById('booking-wave-indicator').textContent = '請再按一次';
+                    document.getElementById('booking-audio-label').textContent = '再聽一次';
                     return;
                 }
                 await fields;
@@ -2739,8 +2828,8 @@ body.phone main section[id]{width:100%;min-width:0;min-height:100%;height:auto;f
                 const label = document.getElementById('booking-audio-label');
                 const wave = document.getElementById('booking-wave-indicator');
                 if (icon) icon.textContent = isDemo ? '🔁' : '👀';
-                if (label) label.textContent = isDemo ? '重播示範錄音' : '查看答案';
-                if (wave) wave.textContent = isDemo ? '示範' : `第 ${bookingPracticeIndex + 1} 題`;
+                if (label) label.textContent = isDemo ? '再聽一次' : '看答案';
+                if (wave) wave.textContent = isDemo ? '例子' : `第 ${bookingPracticeIndex + 1} 題`;
             })();
         }
 
